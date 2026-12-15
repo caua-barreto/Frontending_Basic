@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treino HTML (Title) </title>
+
+    <!-- CSS do Bootstrap (já existe no seu projeto) -->
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Seu CSS próprio (edite em wwwroot/css/site.css) -->
+    <link rel="stylesheet" href="/css/site.css" />
+</head>j
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header class="bg-dark text-white py-4">
+        <div class="container">
+            <h1 class="display-5">Meu Treino de HTML</h1>
+            <p class="lead mb-0">Página estática pura (p) </p>
+        </div>
+    </header>
+
+    <!-- ===== MENU ===== -->
+    <nav class="navbar navbar-expand bg-light border-bottom">
+        <div class="container">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#textos">Textos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#listas">Listas</a></li>
+                <li class="nav-item"><a class="nav-link" href="#tabela">Tabela</a></li>
+                <li class="nav-item"><a class="nav-link" href="#formulario">Formulário</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+
+    <!-- ===== IMAGEM ===== -->
+        
+    <figure>
+    <img src="image.png" alt="Amigo com cara de cu" width="600" height="400">
+    <figcaption> Faixa Preta demais </figcaption>
+    </figure>
+
+        
+
+
+        <!-- ===== SEÇÃO 1: TEXTOS ===== -->
+        <section id="textos" class="mb-5">
+            <h1> Esse é um texto h1 </h1>
+            <h2>Títulos e textos (h2)</h2>
+            <h3>Este é um h3</h3>
+            <h4>Este é um h4</h4>
+            <p>Um parágrafo normal. <strong>Negrito (strong)</strong>, <em>itálico</em>,
+               <u>sublinhado (u)</u> e <a href="https://learn.microsoft.com/aspnet/core">um link (a / h_ref)</a>.</p>
+            <p class="text-muted">Este parágrafo usa a classe <code>text-muted</code> do Bootstrap.</p>
+            <blockquote class="blockquote border-start ps-3 (bloquote)">
+                <p>Uma citação em bloco.</p>
+            </blockquote>
+        </section>
+
+
+            <!-- ===== SEÇÃO 1: articles ===== -->
+        
+        <section id = "artigo"> 
+        <article>
+
+            <h1> Apenas um texto de article simples! </h1>
+
+            <p>Um parágrafo Article de modo que posso estender para:</p>
+            <p> Contnuar escrevendo normalmente, sabe?</p>
+
+
+
+
+        </article>
+        </section>
+
+        <!-- ===== SEÇÃO 2: LISTAS ===== -->
+        <section id="listas" class="mb-5">
+            <h2>Listas</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Não ordenada</h4>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h4>Ordenada</h4>
+                    <ol>
+                        <li>Aprender HTML</li>
+                        <li>Aprender CSS</li>
+                        <li>Aprender JS</li>
+                        <li>Aprender C#</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO 3: TABELA ===== -->
+        <section id="tabela" class="mb-5">
+            <h2>Tabela</h2>
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Linguagem</th>
+                        <th>Ano</th>
+                        <th>Usa no projeto?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>HTML</td>
+                        <td>1993</td>
+                        <td>Sim</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>CSS</td>
+                        <td>1996</td>
+                        <td>Sim</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>JavaScript</td>
+                        <td>1995</td>
+                        <td>Sim</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>C#</td>
+                        <td>2000</td>
+                        <td>Sim</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===== SEÇÃO 4: FORMULÁRIO ===== -->
+        <section id="formulario" class="mb-5">
+            <h2>Formulário</h2>
+            <form class="row g-3">
+                <div class="col-md-6">
+                    <label for="nome" class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="nome" placeholder="Seu nome">
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">E-mail</label>
+                    <input type="email" class="form-control" id="email" placeholder="voce@email.com">
+                </div>
+                <div class="col-12">
+                    <label for="msg" class="form-label">Mensagem</label>
+                    <textarea class="form-control" id="msg" rows="3"></textarea>
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="aceito">
+                        <label class="form-check-label" for="aceito">Aceito os termos</label>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                    <button type="reset" class="btn btn-outline-secondary">Limpar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===== SEÇÃO 5: CARDS ===== -->
+        <section class="mb-5">
+            <h2>Cards e grid</h2>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Card 1</h5>
+                            <p class="card-text">Um card dentro de uma coluna de 4/12.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Card 2</h5>
+                            <p class="card-text">Redimensione a janela para ver o grid se ajustar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Card 3</h5>
+                            <p class="card-text">O <code>h-100</code> iguala a altura dos cards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="bg-light text-center py-3 border-top">
+        <p class="mb-0 text-muted">Treino de HTML puro — feito no projeto ASP.NET Core.</p>
+    </footer>
+
+    <!-- JS do Bootstrap (opcional por enquanto) -->
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
