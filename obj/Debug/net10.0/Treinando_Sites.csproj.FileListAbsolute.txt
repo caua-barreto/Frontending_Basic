@@ -96,4 +96,7 @@
 /home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/Treinando_Sites.genruntimeconfig.cache
 /home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/ref/Treinando_Sites.dll
 /home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/compressed/hdrtz2tqyg-{0}-ekb3bxknne-ekb3bxknne.gz
-/home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/compressed/sbgb3jtvms-{0}-et0glil429-et0glil429.gz
+/home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/Treinando_Sites.sourcelink.json
+/home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/compressed/0ltmrfjurr-{0}-is4lavohv6-is4lavohv6.gz
+/home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/compressed/1zgntz4mkt-{0}-g361gb9jsa-g361gb9jsa.gz
+/home/caua/Área de trabalho/C#/HTML/Treinando_Sites/obj/Debug/net10.0/compressed/sbgb3jtvms-{0}-fufx4tooxv-fufx4tooxv.gz

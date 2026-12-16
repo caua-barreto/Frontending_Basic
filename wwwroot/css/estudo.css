@@ -1,0 +1,257 @@
+/* =====================================================================
+
+
+ESTRUTURA DE UMA REGRA:
+
+       seletor {
+           propriedade: valor;
+       }
+
+   - seletor     -> QUEM vai receber o estilo (qual elemento)
+   - propriedade -> O QUE vai mudar (cor, tamanho, margem...)
+   - valor       -> COMO vai ficar
+
+ 
+   DEPOIS do Bootstrap:
+       <link rel="stylesheet" href="css/estudo.css">
+   (depois do Bootstrap porque, em empate, vence a regra que vem por último)
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1) VARIÁVEIS (custom properties)
+   Valores guardados com nome, para reutilizar. :root = o <html> inteiro.
+   Para trocar o tema do site, basta mudar aqui.
+   --------------------------------------------------------------------- */
+:root {
+    --cor-principal: #7c3aed;
+    --cor-destaque: #f59e0b;
+    --cor-fundo: #f5f3ff;
+    --cor-texto: #1f2937;
+    --raio: 10px;
+}
+
+
+/* ---------------------------------------------------------------------
+   2) SELETOR DE ELEMENTO
+   Atinge TODAS as tags com aquele nome.
+   --------------------------------------------------------------------- */
+body {
+    background-color: var(--cor-fundo);   /* var(...) usa a variável */
+    color: var(--cor-texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;                     /* espaço entre linhas */
+}
+
+h1, h2, h3 {                              /* vírgula = vários seletores de uma vez */
+    color: var(--cor-principal);
+}
+
+p {
+    text-align: justify;
+    border-style: outset;
+    border-width: 2px;
+    border-color: gold;
+}
+
+header h1 {
+    color: #FFF000;
+}
+
+
+/* ---------------------------------------------------------------------
+   3) SELETOR DE CLASSE  (.nome)
+   Atinge qualquer elemento com class="nome". É o mais usado.
+   Aqui sobrescrevemos classes do Bootstrap que o blog já usa.
+   --------------------------------------------------------------------- */
+.bg-primary {
+    background: linear-gradient(135deg, var(--cor-principal), #4c1d95) !important;
+    /* !important força vencer o Bootstrap. Use com moderação. */
+}
+
+.text-muted {
+    font-style: italic;
+}
+
+
+/* ---------------------------------------------------------------------
+   4) SELETOR DE ID  (#nome)
+   Atinge UM elemento com id="nome". IDs devem ser únicos na página.
+   --------------------------------------------------------------------- */
+#titulo-formulario {
+    border-bottom: 3px solid var(--cor-destaque);
+}
+
+
+/* ---------------------------------------------------------------------
+   5) SELETORES COMBINADOS
+   --------------------------------------------------------------------- */
+
+/* Descendente (espaço): qualquer <p> DENTRO de <article> */
+article p {
+    font-size: 1.05rem;
+}
+
+/* Filho direto (>): só <li> que são filhos diretos de <ol> */
+ol > li {
+    margin-bottom: 0.4rem;
+}
+
+/* Mais de uma classe juntas (sem espaço): <a class="btn btn-primary"> */
+.btn.btn-primary {
+    background-color: var(--cor-principal);
+    border-color: var(--cor-principal);
+}
+
+
+/* ---------------------------------------------------------------------
+   6) PSEUDO-CLASSES (:estado)
+   Estilo aplicado só em certa situação.
+   --------------------------------------------------------------------- */
+.btn.btn-primary:hover {                  /* mouse em cima */
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+}
+
+.form-control:focus {                     /* campo selecionado */
+    border-color: var(--cor-principal);
+    box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+tbody tr:nth-child(even) {                /* linhas pares da tabela */
+    background-color: #ede9fe;
+}
+
+li:first-child {                          /* primeiro item de cada lista */
+    font-weight: bold;
+}
+
+
+/* ---------------------------------------------------------------------
+   7) PSEUDO-ELEMENTOS (::parte)
+   Estilizam (ou criam) uma parte do elemento.
+   --------------------------------------------------------------------- */
+h2::before {                              /* insere conteúdo antes do h2 */
+    content: "» ";
+    color: var(--cor-destaque);
+}
+
+p::first-letter {                         /* primeira letra do parágrafo */
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+
+/* ---------------------------------------------------------------------
+   8) CAIXA (BOX MODEL)
+   Todo elemento é uma caixa:  conteúdo > padding > border > margin
+   --------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;   /* width/height já incluem padding e borda */
+}
+
+article {
+    background: white;
+    padding: 1.5rem;                      /* espaço INTERNO */
+    margin: 2rem 0;                       /* espaço EXTERNO (cima/baixo, lados) */
+    border: 1px solid #ddd;               /* espessura estilo cor */
+    border-radius: var(--raio);           /* cantos arredondados */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);   /* sombra */
+}
+
+
+/* ---------------------------------------------------------------------
+   9) IMAGENS, TRANSIÇÕES E TRANSFORMAÇÕES
+   --------------------------------------------------------------------- */
+figure img {
+    border-radius: var(--raio);
+    transition: transform 0.3s ease;      /* anima a mudança suavemente */
+}
+
+figure img:hover {
+    transform: scale(1.05) rotate(-1deg); /* aumenta e inclina um pouco */
+}
+
+
+/* ---------------------------------------------------------------------
+   10) O BOTÃO ".botao" (o link que leva ao treino.html)
+   O blog já tem um <style> interno para ele. Como esta regra tem o mesmo
+   peso mas vem de outro lugar, teste: apague o <style> da página e veja
+   este CSS assumir.
+   --------------------------------------------------------------------- */
+.botao {
+    display: inline-block;                /* permite padding/margem de verdade */
+    padding: 10px 20px;
+    background: var(--cor-principal);
+    color: white;
+    text-decoration: none;                /* tira o sublinhado do link */
+    border-radius: 999px;                 /* formato de pílula */
+    transition: background 0.2s, transform 0.2s;
+}
+
+.botao:hover {
+    background: var(--cor-destaque);
+    transform: translateY(-2px);          /* sobe 2px */
+}
+
+
+/* ---------------------------------------------------------------------
+   11) FLEXBOX
+   display:flex alinha os filhos em linha e dá controle de espaçamento.
+   Teste: no HTML, coloque <ul class="menu"> com vários <li><a> dentro.
+   --------------------------------------------------------------------- */
+.menu {
+    display: flex;
+    gap: 1rem;                            /* espaço entre os itens */
+    justify-content: center;              /* alinha no eixo principal (horizontal) */
+    align-items: center;                  /* alinha no eixo cruzado (vertical) */
+    list-style: none;
+    padding: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   12) RESPONSIVIDADE (media query)
+   Só vale quando a condição é verdadeira: aqui, telas até 600px (celular).
+   Para testar, estreite a janela do navegador.
+   --------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    article {
+        padding: 1rem;
+    }
+
+    p {
+        text-align: left;
+    }
+
+    .menu {
+        flex-direction: column;
+        display: flex; /* desing responsivo e fluido em 1D*/           /* empilha o menu */
+    }
+
+    
+}
+
+
+/* ---------------------------------------------------------------------
+   13) ANIMAÇÃO COM @keyframes
+   Define os passos; depois aplique com a propriedade "animation".
+   --------------------------------------------------------------------- */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+ figure img {
+    cursor: pointer;
+ }
+
+ figure img.girada {
+    transform: rotate(180deg);
+ }
+
+article {
+    animation: aparecer 0.8s ease both;   /* nome, duração, suavização */
+}
+
